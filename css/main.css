@@ -1,0 +1,184 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+body { background-color: #f4f5f7; color: #333; display: flex; justify-content: center; }
+
+/* 모바일 프레임 */
+.app-container {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  min-height: 100vh;
+  padding-bottom: 70px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  position: relative;
+}
+
+/* 상단 헤더 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+  position: sticky; top: 0; z-index: 10;
+}
+.logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.5px; cursor: pointer; }
+.logo span { display: block; font-size: 0.75rem; color: #666; font-weight: 600; }
+.header-icons { display: flex; gap: 12px; align-items: center; }
+.icon-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; }
+
+/* 페이지 제어 */
+.page { display: none; }
+.page.active { display: block; }
+
+/* 공통 섹션 */
+.section { padding: 16px; border-bottom: 8px solid #f9fafb; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.section-title { font-weight: 700; font-size: 1rem; display: flex; align-items: center; gap: 6px; }
+.more-btn { font-size: 0.8rem; color: #6b7280; cursor: pointer; }
+
+/* 홈 전용 UI */
+.search-box { padding: 12px 16px; background: linear-gradient(180deg, #f5f3ff, #ffffff); }
+.search-input {
+  width: 100%; padding: 12px 16px; border: 1px solid #e5e7eb; border-radius: 25px;
+  background: #fff; font-size: 0.9rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.quick-menu { display: flex; justify-content: space-around; padding: 16px; text-align: center; }
+.menu-item { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.menu-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.bg-pink { background-color: #ffe4e6; }
+.bg-brown { background-color: #fef3c7; }
+.bg-purple { background-color: #ede9fe; }
+.bg-yellow { background-color: #fef9c3; }
+.menu-title { font-size: 0.8rem; font-weight: 600; color: #4b5563; }
+
+/* 카드 및 리스트 스타일 */
+.horizontal-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.horizontal-scroll::-webkit-scrollbar { display: none; }
+.product-card { width: 140px; flex-shrink: 0; }
+.product-img { width: 140px; height: 110px; border-radius: 12px; background: #eee; object-fit: cover; }
+.product-name { font-size: 0.85rem; font-weight: 600; margin-top: 6px; }
+.product-price { font-size: 0.85rem; font-weight: 700; color: #111827; }
+.product-time { font-size: 0.75rem; color: #9ca3af; }
+
+.filter-bar { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; border-bottom: 1px solid #eee; }
+.filter-bar::-webkit-scrollbar { display: none; }
+.chip { padding: 6px 14px; border-radius: 20px; background: #f3f4f6; font-size: 0.8rem; font-weight: 600; color: #4b5563; border: none; cursor: pointer; white-space: nowrap; }
+.chip.active { background: #111827; color: #fff; }
+
+.vertical-list { padding: 0 16px; }
+.market-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #f3f4f6; }
+.market-img { width: 90px; height: 90px; border-radius: 10px; object-fit: cover; background: #eee; }
+.market-content { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+
+.job-card { background: #f9fafb; border: 1px solid #f3f4f6; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+.job-title { font-size: 0.9rem; font-weight: 700; color: #111827; }
+.job-info { font-size: 0.8rem; color: #6b7280; margin-top: 4px; }
+
+.board-list { display: flex; flex-direction: column; gap: 12px; }
+.board-item { font-size: 0.85rem; color: #374151; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px; }
+.board-item-title { font-weight: 600; }
+.board-meta { font-size: 0.75rem; color: #9ca3af; margin-top: 4px; }
+
+/* 마이페이지 */
+.profile-card { display: flex; align-items: center; gap: 14px; padding: 20px 16px; background: #fff; }
+.profile-avatar { width: 60px; height: 60px; border-radius: 50%; background: #e0e7ff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+.profile-name { font-weight: 700; font-size: 1.1rem; }
+.profile-email { font-size: 0.8rem; color: #6b7280; margin-top: 2px; }
+.menu-list { list-style: none; }
+.menu-list li { padding: 16px; border-bottom: 1px solid #f3f4f6; display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 500; cursor: pointer; }
+
+/* 플로팅 버튼 */
+/* 플로팅 글쓰기 버튼 (기본 숨김) */
+.fab-btn {
+  display: none; /* 기본적으로 숨김 */
+  position: fixed; 
+  bottom: 75px; 
+  right: calc(50% - 200px);
+  background: #4f46e5; 
+  color: #fff; 
+  padding: 12px 20px; 
+  border-radius: 30px;
+  font-weight: 700; 
+  font-size: 0.85rem; 
+  border: none; 
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+  cursor: pointer; 
+  align-items: center; 
+  gap: 6px; 
+  z-index: 5;
+}
+@media (max-width: 430px) { .fab-btn { right: 16px; } }
+
+/* 하단 탭 바 */
+.bottom-nav {
+  position: fixed; bottom: 0; width: 100%; max-width: 430px; height: 60px;
+  background: #ffffff; border-top: 1px solid #e5e7eb;
+  display: flex; justify-content: space-around; align-items: center; z-index: 10;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: #6b7280; text-decoration: none; cursor: pointer; border: none; background: none; }
+.nav-item.active { color: #4f46e5; font-weight: 700; }
+.nav-icon { font-size: 1.2rem; }
+
+/* 날씨 & 환율 위젯 바 */
+.info-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  color: #475569;
+}
+.info-item { display: flex; align-items: center; gap: 6px; }
+.info-divider { color: #cbd5e1; font-weight: 300; }
+.info-text strong { color: #0f172a; font-weight: 700; }
+
+/* 메인 스폰서 광고 배너 */
+.ad-banner-wrapper { padding: 12px 16px 4px 16px; }
+.ad-banner {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.15);
+}
+.ad-tag {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.ad-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+.ad-sub { font-size: 0.75rem; opacity: 0.9; }
+
+/* 화면 전체를 어둡게 가리고 중앙에 로그인 레이어 */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff; width: 90%; max-width: 360px;
+  padding: 24px; border-radius: 12px; position: relative;
+}
+.modal-close {
+  position: absolute; top: 12px; right: 12px;
+  background: none; border: none; font-size: 18px; cursor: pointer;
+}
+.modal-content input {
+  width: 100%; padding: 12px; margin-bottom: 10px;
+  border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;
+}
+.btn-primary {
+  width: 100%; padding: 12px; background: #007bff; color: white;
+  border: none; border-radius: 6px; font-weight: bold; cursor: pointer;
+}

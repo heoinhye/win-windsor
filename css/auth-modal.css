@@ -1,0 +1,223 @@
+/* ==========================================
+   로그인/회원가입/비밀번호찾기 모달 전용 스타일
+   ========================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex; 
+  justify-content: center; 
+  align-items: flex-end;
+  z-index: 1000;
+  transition: opacity 0.2s ease-in-out;
+}
+
+@media (min-width: 430px) {
+  .modal-overlay { 
+    align-items: center; 
+  }
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 100%;
+  max-width: 430px;
+  padding: 32px 24px 28px 24px;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  position: relative;
+  box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 430px) {
+  .modal-content {
+    border-radius: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-close {
+  position: absolute; 
+  top: 20px; 
+  right: 20px;
+  background: #f1f5f9; 
+  border: none; 
+  font-size: 16px;
+  width: 32px; 
+  height: 32px; 
+  border-radius: 50%;
+  color: #64748b; 
+  cursor: pointer; 
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal-close:hover { 
+  background: #e2e8f0; 
+  color: #0f172a; 
+}
+
+.modal-title {
+  font-size: 1.4rem; 
+  font-weight: 800; 
+  color: #0f172a;
+  letter-spacing: -0.5px; 
+  margin-bottom: 6px;
+  text-align: center; /* 중앙 정렬 */
+}
+
+.modal-sub {
+  font-size: 0.85rem; 
+  color: #64748b; 
+  margin-bottom: 24px;
+  text-align: center; /* 중앙 정렬 */
+}
+
+/* 폼 엘리먼트 */
+.auth-form { 
+  display: none; 
+}
+
+.auth-form.active { 
+  display: block; 
+}
+
+.form-group { 
+  margin-bottom: 14px; 
+  text-align: left; 
+}
+
+.form-group label {
+  display: block; 
+  font-size: 0.75rem; 
+  font-weight: 700;
+  color: #475569; 
+  margin-bottom: 6px; 
+  margin-left: 2px;
+}
+
+.modal-content input {
+  width: 100%; 
+  padding: 14px 16px; 
+  font-size: 0.9rem;
+  background: #f8fafc; 
+  border: 1px solid #e2e8f0;
+  border-radius: 12px; 
+  box-sizing: border-box;
+  color: #0f172a; 
+  outline: none; 
+  transition: all 0.2s;
+}
+
+.modal-content input:focus {
+  background: #ffffff; 
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-options {
+  display: flex; 
+  justify-content: flex-end; 
+  margin: -4px 0 16px 0;
+}
+
+.auth-link {
+  font-size: 0.75rem; 
+  color: #64748b; 
+  text-decoration: none;
+}
+
+.auth-link:hover { 
+  text-decoration: underline; 
+}
+
+.btn-primary {
+  width: 100%; 
+  padding: 14px; 
+  background: #4f46e5;
+  color: #ffffff; 
+  border: none; 
+  border-radius: 12px;
+  font-size: 0.95rem; 
+  font-weight: 700; 
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:active { 
+  transform: scale(0.98); 
+  background: #4338ca; 
+}
+
+.auth-footer {
+  margin-top: 20px; 
+  padding-top: 16px; 
+  border-top: 1px solid #f1f5f9;
+  text-align: center; 
+  font-size: 0.825rem; 
+  color: #64748b;
+}
+
+.auth-link-bold {
+  color: #4f46e5; 
+  font-weight: 700; 
+  text-decoration: none; 
+  margin-left: 4px;
+}
+
+/* 입력창 + 서브버튼 나란히 배치 레이아웃 */
+.input-with-btn {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.input-with-btn input {
+  flex: 1;
+  margin-bottom: 0 !important; /* 기존 margin 간섭 제거 */
+  height: 48px; /* 입력창 높이 고정 */
+}
+
+/* 회원가입 - 서브 액션 버튼 (중복확인, 인증발송, 확인) */
+.btn-sub {
+  height: 48px; /* input과 동일한 높이 지정 */
+  padding: 0 16px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.btn-sub:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.btn-sub:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  border-color: #e2e8f0;
+}
